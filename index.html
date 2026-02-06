@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARDA ÇELİK EV | Geleceği İnşa Ediyoruz</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-mode">
+<canvas id="canvas-bg"></canvas>
+
+<header>
+    <div class="brand">
+        <i class="fa-solid fa-house-chimney-window logo-icon"></i>
+        <div class="logo-text">ARDA <span class="highlight">ÇELİK EV</span></div>
+    </div>
+
+    <div class="center-tools">
+        <button onclick="changeView('desktop')" class="tool-btn"><i class="fa-solid fa-desktop"></i></button>
+        <button onclick="changeView('mobile')" class="tool-btn"><i class="fa-solid fa-mobile-screen"></i></button>
+    </div>
+
+    <div class="menu-toggle-wrapper" onclick="toggleSidebar()">
+        <span class="menu-label">KEŞFET</span>
+        <div class="hamburger-icon">
+            <div class="h-bar"></div>
+            <div class="h-bar"></div>
+        </div>
+    </div>
+</header>
+
+<aside id="sidebar">
+    <div class="sidebar-header">
+        <div class="close-btn" onclick="toggleSidebar()">&times;</div>
+    </div>
+    <nav class="side-nav">
+        <a href="#projeler" class="nav-item" onclick="toggleSidebar()">Projeler</a>
+        <a href="#hakkimizda" class="nav-item" onclick="toggleSidebar()">Hakkımızda</a>
+        <a href="#iletisim" class="nav-item" onclick="toggleSidebar()">İletişim</a>
+        
+        <div class="sidebar-divider"></div>
+        
+        <div class="theme-switch-btn" onclick="switchTheme()">
+            <i class="fa-solid fa-moon"></i> Görünümü Değiştir
+        </div>
+        
+        <a href="admin/index.html" class="admin-link">Yönetici Paneli</a>
+    </nav>
+</aside>
+
+<main id="app-wrapper">
+    <section class="hero-section">
+        <h1 class="main-title">GELECEĞİ <span class="highlight">İNŞA</span> EDİYORUZ.</h1>
+        <div class="action-buttons" id="category-filters">
+            <button class="mega-btn active" onclick="filterWorks('all')">Tümü</button>
+            <button class="mega-btn" onclick="filterWorks('Prefabrik')">Prefabrik</button>
+            <button class="mega-btn" onclick="filterWorks('Celik')">Çelik Çatı</button>
+            <button class="mega-btn" onclick="filterWorks('Demir')">Demir Doğrama</button>
+        </div>
+    </section>
+
+    <section id="projeler" class="content-section">
+        <h2 class="section-title">Projelerimiz</h2>
+        <div class="grid-container" id="project-gallery">
+            <div class="project-card">
+                <div class="card-img" style="background: #1e293b;"></div>
+                <h3>Lüks Villa Projesi</h3>
+                <p>Prefabrik Çözümler</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="index.js"></script>
+</body>
+</html>

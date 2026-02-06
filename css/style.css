@@ -1,0 +1,74 @@
+:root {
+    --bg-dark: #0a0f1a;
+    --bg-light: #23a392; /* Çok beyaz değil, yumuşak gri */
+    --accent: hsl(0, 84%, 60%);
+    --card-dark: #2e2e53;
+    --card-light: #f1f5f9;
+    --text-dark: #ffffff;
+    --text-light: #1e293b;
+    --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; transition: var(--transition); overflow-x: hidden; }
+
+/* Renk Modu Kontrolü */
+body.dark-mode { background: var(--bg-dark); color: var(--text-dark); }
+body.light-mode { background: var(--bg-light); color: var(--text-light); }
+
+#canvas-bg { position: fixed; inset: 0; z-index: -1; }
+
+/* Header - Tam SS'deki gibi */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 6%; background: rgba(10, 15, 26, 0.8);
+    backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.05);
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+}
+
+body.light-mode header { background: rgba(226, 232, 240, 0.8); border-bottom-color: rgba(0,0,0,0.1); }
+
+.logo-text { font-weight: 800; font-size: 1.4rem; letter-spacing: -0.5px; }
+.highlight { color: var(--accent); }
+
+/* Ortadaki İkonlar */
+.center-tools { display: flex; gap: 25px; }
+.tool-btn { background: none; border: none; color: inherit; cursor: pointer; font-size: 1.3rem; opacity: 0.7; transition: 0.3s; }
+.tool-btn:hover { opacity: 1; color: var(--accent); }
+
+/* Keşfet Butonu */
+.menu-toggle-wrapper { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.menu-label { font-weight: 700; font-size: 1.1rem; }
+.hamburger-icon { display: flex; flex-direction: column; gap: 6px; }
+.h-bar { width: 22px; height: 2px; background: currentColor; }
+
+/* Butonlar */
+.action-buttons { display: flex; gap: 15px; margin-top: 40px; justify-content: center; }
+.mega-btn {
+    padding: 10px 25px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(30, 41, 59, 0.4); color: inherit; font-weight: 600; cursor: pointer; transition: 0.3s;
+}
+body.light-mode .mega-btn { background: rgba(0,0,0,0.05); border-color: rgba(0,0,0,0.1); }
+
+.mega-btn.active, .mega-btn:hover {
+    background: var(--accent) !important; color: rgb(255, 255, 255) !important; border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.281);
+}
+
+/* Yan Menü (Sidebar) */
+#sidebar {
+    position: fixed; top: 0; right: -400px; width: 350px; height: 100%;
+    background: var(--bg-dark); z-index: 2000; padding: 40px; transition: 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+}
+body.light-mode #sidebar { background: var(--bg-light); }
+#sidebar.open { right: 0; }
+
+.nav-item { display: block; font-size: 1.8rem; font-weight: 700; text-decoration: none; color: inherit; margin-bottom: 25px; }
+.theme-switch-btn { color: var(--accent); font-weight: 600; cursor: pointer; margin-top: 20px; }
+.admin-link { display: inline-block; margin-top: 40px; color: rgb(230, 62, 50); font-size: 1.1rem; text-decoration: underline; }
+
+/* İçerik Alanları */
+.hero-section { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.main-title { font-size: 5rem; font-weight: 900; letter-spacing: -3px; }
+.content-section { padding: 100px 8%; }

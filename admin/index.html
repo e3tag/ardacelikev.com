@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox" class="login-box">
+  <span class="close" onclick="goHome()">×</span>
+  <h2>Admin Giriş</h2>
+  <input id="loginUser" placeholder="Kullanıcı adı"/>
+  <input id="loginPass" type="password" placeholder="Şifre"/>
+  <button onclick="login()">Giriş</button>
+  <p id="loginError"></p>
+</div>
+
+<!-- PANEL -->
+<div id="panel" class="hidden">
+
+  <aside class="sidebar">
+    <h3>Admin</h3>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('projects')">Projeler</button>
+    <button onclick="showSection('categories')">Kategoriler</button>
+    <button onclick="showSection('settings')">Ayarlar</button>
+    <button class="danger" onclick="logout()">Çıkış</button>
+  </aside>
+
+  <main class="content">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+      <h2>Genel Durum</h2>
+      <div class="cards">
+        <div class="card">Toplam Proje<br><b id="statProject">0</b></div>
+        <div class="card">Yayında<br><b id="statLive">0</b></div>
+        <div class="card">Taslak<br><b id="statDraft">0</b></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="hidden">
+      <h2>Proje Yönetimi</h2>
+
+      <div class="form">
+        <input id="pTitle" placeholder="Proje başlığı"/>
+        <textarea id="pDesc" placeholder="Proje açıklaması"></textarea>
+
+        <select id="pCategory"></select>
+
+        <textarea id="pImages" placeholder="Görsel URL'leri (her satıra 1 adet)"></textarea>
+
+        <label class="inline">
+          <input type="checkbox" id="pPublish"/> Yayınla
+        </label>
+
+        <button onclick="saveProject()">Kaydet</button>
+        <button class="secondary" onclick="resetForm()">Temizle</button>
+      </div>
+
+      <h3>Projeler</h3>
+      <div id="projectList" class="list"></div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories" class="hidden">
+      <h2>Kategori Yönetimi</h2>
+
+      <div class="form">
+        <input id="newCategory" placeholder="Yeni kategori adı"/>
+        <button onclick="addCategory()">Ekle</button>
+      </div>
+
+      <ul id="categoryList" class="cat-list"></ul>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="hidden">
+      <h2>Ayarlar</h2>
+
+      <div class="form">
+        <input id="oldPass" type="password" placeholder="Eski şifre"/>
+        <input id="newPass" type="password" placeholder="Yeni şifre"/>
+        <button onclick="changePassword()">Şifreyi Değiştir</button>
+        <p id="passMsg"></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
